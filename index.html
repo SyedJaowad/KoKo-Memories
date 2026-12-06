@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Little World ❤️</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f7eee9;
+  color: #684d50;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+main {
+  width: 90%;
+  max-width: 550px;
+  padding: 24px;
+}
+h1 { font-size: 32px; }
+p { line-height: 1.6; }
+iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 14px;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Our Little World ❤️</h1>
+  <p>A little memory, made with love.</p>
+  <div id="player"></div>
+  <p>Forever my favourite person. ❤️</p>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const videoId = params.get("v");
+
+if (/^[a-zA-Z0-9_-]{11}$/.test(videoId || "")) {
+  const frame = document.createElement("iframe");
+  frame.src =
+    "https://www.youtube.com/embed/" +
+    videoId +
+    "?autoplay=1&mute=1&playsinline=1&controls=1";
+  frame.allow = "autoplay; encrypted-media; picture-in-picture";
+  frame.allowFullscreen = true;
+  document.getElementById("player").appendChild(frame);
+} else {
+  document.getElementById("player").textContent =
+    "This memory is waiting to be unlocked ❤️";
+}
+</script>
+</body>
+</html>
