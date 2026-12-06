@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Little World ❤️</title>
+
+<title>For You, Koko ❤️</title>
+
 <style>
 body {
   margin: 0;
@@ -17,45 +19,98 @@ body {
   align-items: center;
   text-align: center;
 }
+
 main {
   width: 90%;
   max-width: 550px;
   padding: 24px;
 }
-h1 { font-size: 32px; }
-p { line-height: 1.6; }
+
+h1 {
+  font-size: 36px;
+  font-weight: normal;
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.message {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
 iframe {
   width: 100%;
   aspect-ratio: 16/9;
   border: 0;
   border-radius: 14px;
+  margin-top: 15px;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 15px;
+  font-style: italic;
 }
 </style>
 </head>
+
 <body>
+
 <main>
-  <h1>Our Little World ❤️</h1>
-  <p>A little memory, made with love.</p>
-  <div id="player"></div>
-  <p>Forever my favourite person. ❤️</p>
+
+<h1>For You, Koko ❤️</h1>
+
+<p class="subtitle">
+Six messages, countless memories,<br>
+and so much love.
+</p>
+
+<p class="message">
+A little collection of birthday wishes<br>
+from the people who hold a special<br>
+place in your heart.
+</p>
+
+<div id="player"></div>
+
+<p class="footer">
+You are loved more than words can say. ❤️
+</p>
+
 </main>
+
 <script>
 const params = new URLSearchParams(location.search);
 const videoId = params.get("v");
 
 if (/^[a-zA-Z0-9_-]{11}$/.test(videoId || "")) {
+
   const frame = document.createElement("iframe");
+
   frame.src =
     "https://www.youtube.com/embed/" +
     videoId +
     "?autoplay=1&mute=1&playsinline=1&controls=1";
-  frame.allow = "autoplay; encrypted-media; picture-in-picture";
+
+  frame.allow =
+    "autoplay; encrypted-media; picture-in-picture";
+
   frame.allowFullscreen = true;
+
   document.getElementById("player").appendChild(frame);
+
 } else {
+
   document.getElementById("player").textContent =
-    "This memory is waiting to be unlocked ❤️";
+    "Your birthday surprise is waiting here ❤️";
+
 }
 </script>
+
 </body>
 </html>
+
